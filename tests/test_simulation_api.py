@@ -77,16 +77,6 @@ def build_request(simulation_data):
         "race_id": simulation_data["race_id"],
         "race_entry_id": simulation_data["race_entry_id"],
         "fuel_load": 50,
-        "fuel_consumption": 2,
-        "pit_stop_time": 22.5,
-        "base_lap_time": 90.0,
-        "tyre_degradation": 0.08,
-        "fuel_penalty": 0.03,
-        "compound_performance": {
-            "Soft": -0.8,
-            "Medium": 0.0,
-            "Hard": 0.6
-        },
         "strategies": [
             {
                 "compounds": ["Medium"],

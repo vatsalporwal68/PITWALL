@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 
 from database import get_db
+from domain.simulation_config import SimulationConfig
 from domain.strategy import Strategy
 
 from schemas.simulation import (
@@ -14,6 +15,20 @@ from services.simulation_service import run_race_simulation
 router = APIRouter(
     prefix="/simulation",
     tags=["Simulation"]
+)
+
+
+DEFAULT_SIMULATION_CONFIG = SimulationConfig(
+    base_lap_time=90.0,
+    tyre_degradation=0.08,
+    fuel_penalty=0.03,
+    fuel_consumption=2.0,
+    pit_stop_time=22.5,
+    compound_performance={
+        "Soft": -0.8,
+        "Medium": 0.0,
+        "Hard": 0.6
+    }
 )
 
 
@@ -39,12 +54,7 @@ def simulate_strategies(
         db=db,
         strategies=strategies,
         fuel_load=request.fuel_load,
-        fuel_consumption=request.fuel_consumption,
-        pit_stop_time=request.pit_stop_time,
-        base_lap_time=request.base_lap_time,
-        tyre_degradation=request.tyre_degradation,
-        fuel_penalty=request.fuel_penalty,
-        compound_performance=request.compound_performance
+        simulation_config=DEFAULT_SIMULATION_CONFIG
     )
 
     return comparison

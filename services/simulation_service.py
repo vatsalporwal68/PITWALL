@@ -2,8 +2,11 @@ from fastapi import HTTPException
 
 from domain.lap_model import LapModel
 from domain.race_state import RaceState
+from domain.simulation_config import SimulationConfig
 from domain.strategy import Strategy
+
 from models import Race as RaceModel
+
 from services.strategy_service import evaluate_and_compare_strategies
 
 
@@ -13,12 +16,7 @@ def run_race_simulation(
     db,
     strategies: list[Strategy],
     fuel_load: float,
-    fuel_consumption: float,
-    pit_stop_time: float,
-    base_lap_time: float,
-    tyre_degradation: float,
-    fuel_penalty: float,
-    compound_performance: dict[str, float]
+    simulation_config: SimulationConfig
 ):
     race = (
         db.query(RaceModel)
@@ -57,6 +55,21 @@ def run_race_simulation(
                 )
             )
 
+    allowed_compounds = set(
+        simulation_config.compound_performance
+    )
+
+    for strategy in strategies:
+        for compound in strategy.compounds:
+            if compound not in allowed_compounds:
+                raise HTTPException(
+                    status_code=422,
+                    detail=(
+                        f"Unsupported tyre compound: "
+                        f"{compound}"
+                    )
+                )
+
     state = RaceState(
         race_id=race.id,
         race_entry_id=race_entry.id,
@@ -69,16 +82,16 @@ def run_race_simulation(
     )
 
     lap_model = LapModel(
-        base_lap_time=base_lap_time,
-        tyre_degradation=tyre_degradation,
-        fuel_penalty=fuel_penalty,
-        compound_performance=compound_performance
+        base_lap_time=simulation_config.base_lap_time,
+        tyre_degradation=simulation_config.tyre_degradation,
+        fuel_penalty=simulation_config.fuel_penalty,
+        compound_performance=simulation_config.compound_performance
     )
 
     return evaluate_and_compare_strategies(
         strategies=strategies,
         state=state,
         lap_model=lap_model,
-        fuel_consumption=fuel_consumption,
-        pit_stop_time=pit_stop_time
+        fuel_consumption=simulation_config.fuel_consumption,
+        pit_stop_time=simulation_config.pit_stop_time
     )

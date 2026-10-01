@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class StrategyInput(BaseModel):
@@ -21,20 +21,11 @@ class StrategyInput(BaseModel):
 
 
 class StrategySimulationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     race_id: int
     race_entry_id: int
-
     fuel_load: float = Field(ge=0)
-
-    fuel_consumption: float = Field(gt=0)
-    pit_stop_time: float = Field(gt=0)
-
-    base_lap_time: float = Field(gt=0)
-    tyre_degradation: float = Field(ge=0)
-    fuel_penalty: float = Field(ge=0)
-
-    compound_performance: dict[str, float]
-
     strategies: list[StrategyInput] = Field(min_length=1)
 
 
