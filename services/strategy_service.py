@@ -1,13 +1,19 @@
 from dataclasses import replace
 from itertools import product
 
+from fastapi import HTTPException
+
 from domain.lap_model import LapModel
 from domain.race_state import (
     RaceState,
     StrategyComparisonResult,
     StrategyResult
 )
+from domain.simulation_config import SimulationConfig
 from domain.strategy import Strategy
+
+from models import Race as RaceModel
+
 from services.race_simulation_service import (
     compare_strategies,
     simulate_strategy
@@ -73,6 +79,52 @@ def generate_strategies(
                         stint_lengths=lengths
                     )
                 )
+
+    return strategies
+
+
+def generate_race_strategies(
+    race_id: int,
+    db,
+    simulation_config: SimulationConfig,
+    min_stint_laps: int = 2,
+    max_stints: int = 3
+) -> list[Strategy]:
+    race = (
+        db.query(RaceModel)
+        .filter(RaceModel.id == race_id)
+        .first()
+    )
+
+    if race is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Race not found"
+        )
+
+    strategies = generate_strategies(
+        race_laps=race.laps,
+        compounds=list(
+            simulation_config.compound_performance.keys()
+        ),
+        min_stint_laps=min_stint_laps,
+        max_stints=max_stints
+    )
+
+    if not strategies:
+        raise HTTPException(
+            status_code=422,
+            detail="No valid strategies could be generated"
+        )
+
+    if len(strategies) > 10000:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "Too many strategies generated. "
+                "Reduce the race length or strategy bounds."
+            )
+        )
 
     return strategies
 

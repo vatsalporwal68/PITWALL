@@ -6,10 +6,13 @@ from domain.strategy import Strategy
 
 from schemas.simulation import (
     StrategyComparisonResponse,
+    StrategyGenerationRequest,
+    StrategyGenerationResponse,
     StrategySimulationRequest
 )
 
 from services.simulation_service import run_race_simulation
+from services.strategy_service import generate_race_strategies
 
 
 router = APIRouter(
@@ -30,6 +33,34 @@ DEFAULT_SIMULATION_CONFIG = SimulationConfig(
         "Hard": 0.6
     }
 )
+
+
+@router.post(
+    "/strategies/generate",
+    response_model=StrategyGenerationResponse
+)
+def generate_simulation_strategies(
+    request: StrategyGenerationRequest,
+    db=Depends(get_db)
+):
+    strategies = generate_race_strategies(
+        race_id=request.race_id,
+        db=db,
+        simulation_config=DEFAULT_SIMULATION_CONFIG,
+        min_stint_laps=request.min_stint_laps,
+        max_stints=request.max_stints
+    )
+
+    return StrategyGenerationResponse(
+        strategies=[
+            {
+                "compounds": strategy.compounds,
+                "stint_lengths": strategy.stint_lengths
+            }
+            for strategy in strategies
+        ],
+        total_strategies=len(strategies)
+    )
 
 
 @router.post(

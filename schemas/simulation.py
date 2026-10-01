@@ -29,6 +29,27 @@ class StrategySimulationRequest(BaseModel):
     strategies: list[StrategyInput] = Field(min_length=1)
 
 
+class StrategyGenerationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    race_id: int
+    min_stint_laps: int = Field(
+        default=2,
+        ge=1,
+        le=10
+    )
+    max_stints: int = Field(
+        default=3,
+        ge=1,
+        le=3
+    )
+
+
+class StrategyGenerationResponse(BaseModel):
+    strategies: list[StrategyInput]
+    total_strategies: int
+
+
 class StrategyResultResponse(BaseModel):
     strategy_name: str
     total_race_time: float
