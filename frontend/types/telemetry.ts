@@ -65,6 +65,48 @@ export interface LiveStreamFrame {
   detail?: string;
 }
 
+export type SimulatorCompound = "SOFT" | "MEDIUM" | "HARD";
+
+export interface TrafficCar {
+  driver_name: string;
+  driver_number: number;
+  team: string;
+  position: number;
+  gap_seconds: number;
+}
+
+export interface SimulatedLapPoint {
+  lap_number: number;
+  actual_lap_time: number | null;
+  simulated_lap_time: number;
+  actual_cumulative: number;
+  simulated_cumulative: number;
+  is_pit_lap: boolean;
+}
+
+export interface PitStopStrategyResponse {
+  race_id: number;
+  race_name: string;
+  race_entry_id: number;
+  driver_name: string;
+  driver_number: number;
+  team: string;
+  pit_lap: number;
+  new_compound: SimulatorCompound;
+  pit_loss_seconds: number;
+  actual_total_time: number;
+  simulated_total_time: number;
+  total_time_delta: number;
+  actual_finish_position: number | null;
+  projected_finish_position: number;
+  predicted_rejoin_position: number;
+  car_ahead: TrafficCar | null;
+  car_behind: TrafficCar | null;
+  selected_compound_deg_rate: number;
+  compound_degradation_rates: Record<string, number>;
+  lap_comparison: SimulatedLapPoint[];
+}
+
 export interface RaceTelemetryResponse {
   race: RaceSummary;
   entries: TelemetryEntry[];

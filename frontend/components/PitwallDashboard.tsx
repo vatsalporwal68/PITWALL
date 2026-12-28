@@ -14,8 +14,10 @@ import {
   RotateCcw,
   Satellite,
   ShieldAlert,
+  SlidersHorizontal,
 } from "lucide-react";
 import { AiCommsPanel } from "@/components/AiCommsPanel";
+import { StrategySimulatorPanel } from "@/components/StrategySimulatorPanel";
 import { TelemetryChartsPanel } from "@/components/TelemetryChartsPanel";
 import { TimingTower } from "@/components/TimingTower";
 import { formatLapTime } from "@/lib/formatters";
@@ -49,7 +51,7 @@ const API_BASE_URL =
 const WS_BASE_URL = API_BASE_URL.replace(/^http/i, "ws");
 
 export function PitwallDashboard() {
-  const [activeTab, setActiveTab] = useState<"command" | "charts">("command");
+  const [activeTab, setActiveTab] = useState<"command" | "charts" | "simulator">("command");
   const [source, setSource] = useState<LiveSource>("replay");
   const [races, setRaces] = useState<RaceSummary[]>([]);
   const [selectedRaceId, setSelectedRaceId] = useState<number | null>(null);
@@ -412,6 +414,19 @@ export function PitwallDashboard() {
               <Activity className="h-3.5 w-3.5" />
               Telemetry Charts
             </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab("simulator")}
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition ${
+                activeTab === "simulator"
+                  ? "border border-emerald-400/55 bg-emerald-400/15 text-emerald-300 shadow-[0_0_16px_rgba(52,211,153,0.18)]"
+                  : "border border-transparent text-slate-400 hover:bg-white/5 hover:text-slate-200"
+              }`}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              Strategy Simulator
+            </button>
           </div>
 
           {/* Source Toggle & Live Playback Strip */}
@@ -531,7 +546,7 @@ export function PitwallDashboard() {
               />
             </div>
           </main>
-        ) : (
+        ) : activeTab === "charts" ? (
           <main className="w-full">
             <TelemetryChartsPanel
               apiBaseUrl={API_BASE_URL}
@@ -541,6 +556,17 @@ export function PitwallDashboard() {
               isLive={isLive}
               liveLap={liveLap}
               totalLaps={liveTotalLaps}
+            />
+          </main>
+        ) : (
+          <main className="w-full">
+            <StrategySimulatorPanel
+              apiBaseUrl={API_BASE_URL}
+              raceId={selectedRaceId}
+              raceName={activeRaceName}
+              totalLaps={telemetry?.race.laps ?? liveTotalLaps ?? 57}
+              entries={telemetry?.entries ?? entries}
+              defaultEntryId={selectedEntryId}
             />
           </main>
         )}
