@@ -25,7 +25,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { formatLapTime, getTyreBadgeStyle } from "@/lib/formatters";
+import { TyreSidewallBadge } from "@/components/TyreSidewallBadge";
+import { formatLapTime } from "@/lib/formatters";
 import type {
   DriverChartProfile,
   RaceTelemetryChartsResponse,
@@ -42,8 +43,8 @@ interface TelemetryChartsPanelProps {
   totalLaps?: number | null;
 }
 
-const DRIVER_A_COLOR = "#00F0FF";
-const DRIVER_B_COLOR = "#FFB800";
+const DRIVER_A_COLOR = "#E10600";
+const DRIVER_B_COLOR = "#FCD116";
 
 function formatDelta(seconds: number | null): string {
   if (seconds === null || Number.isNaN(seconds)) return "--";
@@ -93,8 +94,8 @@ function HudTooltip({
   if (!active || !payload || payload.length === 0) return null;
 
   return (
-    <div className="rounded-xl border border-[#00F0FF]/30 bg-[#07090E]/95 px-3 py-2.5 font-mono text-[11px] tabular-nums shadow-[0_12px_32px_rgba(0,0,0,0.75)] backdrop-blur-md">
-      <div className="mb-1.5 border-b border-white/10 pb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-300">
+    <div className="border border-white/[0.16] border-l-2 border-l-[#E10600] bg-[#0A0B0D]/95 px-3 py-2 font-mono text-[11px] tabular-nums shadow-[0_12px_28px_rgba(0,0,0,0.85)]">
+      <div className="mb-1.5 border-b border-white/[0.12] pb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-300">
         {labelPrefix} {label}
       </div>
       <div className="space-y-1">
@@ -136,57 +137,49 @@ function StintSummaryCard({
   accentColor: string;
 }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-[#0A0F1A]/85 p-3">
+    <div className="border border-white/[0.14] bg-[#0A0B0D] p-3">
       <div className="mb-2.5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span
-            className="h-2.5 w-2.5 rounded-full"
-            style={{
-              backgroundColor: accentColor,
-              boxShadow: `0 0 10px ${accentColor}`,
-            }}
+            className="h-3 w-1"
+            style={{ backgroundColor: accentColor }}
           />
-          <span className="font-mono text-xs font-bold tracking-wider text-white">
+          <span className="font-display text-sm font-bold italic uppercase tracking-wider text-white">
             #{profile.driver_number} {profile.driver_name}
           </span>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+        <span className="font-mono text-[9px] uppercase tracking-widest text-slate-500">
           {profile.team}
         </span>
       </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         {profile.stints.map((stint, idx) => {
-          const badge = getTyreBadgeStyle(stint.compound);
           const deg = stint.degradation_sec_per_lap;
           return (
             <div
               key={stint.stint_id}
-              className="rounded-lg border border-white/[0.08] bg-[#07090E]/80 p-2.5 font-mono text-[11px] tabular-nums"
+              className="border border-white/[0.1] bg-[#111316] p-2.5 font-mono text-[11px] tabular-nums"
             >
               <div className="mb-1.5 flex items-center justify-between">
-                <span className="text-[10px] text-slate-400">
-                  STINT {idx + 1} • L{stint.start_lap}-{stint.end_lap ?? "FIN"}
+                <span className="text-[9px] uppercase tracking-wider text-slate-400">
+                  S{idx + 1} • L{stint.start_lap}-{stint.end_lap ?? "FIN"}
                 </span>
-                <span
-                  className={`rounded-full border px-1.5 py-0.5 text-[9px] font-bold ${badge.bg} ${badge.ring} ${badge.text}`}
-                >
-                  {badge.label}
-                </span>
+                <TyreSidewallBadge compound={stint.compound} size="sm" />
               </div>
               <div className="flex items-baseline justify-between">
-                <span className="text-[10px] text-slate-400">AVG</span>
+                <span className="text-[9px] text-slate-500">AVG</span>
                 <span className="font-semibold text-white">
                   {formatLapTime(stint.average_lap_time)}
                 </span>
               </div>
               <div className="flex items-baseline justify-between">
-                <span className="text-[10px] text-slate-400">DEG</span>
+                <span className="text-[9px] text-slate-500">DEG</span>
                 <span
                   className={
                     deg !== null && deg > 0.08
-                      ? "font-semibold text-rose-400"
-                      : "font-semibold text-[#00F0FF]"
+                      ? "font-semibold text-[#E10600]"
+                      : "font-semibold text-[#FCD116]"
                   }
                 >
                   {deg !== null ? `${deg >= 0 ? "+" : ""}${deg.toFixed(3)}s/L` : "--"}
@@ -469,18 +462,18 @@ export function TelemetryChartsPanel({
   return (
     <div className="flex flex-col gap-4">
       {/* Telemetry Comparison Control Bar */}
-      <section className="glass-panel flex flex-wrap items-center justify-between gap-4 rounded-2xl px-5 py-4">
+      <section className="glass-panel flex flex-wrap items-center justify-between gap-4 px-5 py-3.5">
         <div className="flex flex-wrap items-center gap-3">
           <div>
-            <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#00F0FF]">
-              <span className="h-2 w-2 rounded-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]" />
+            <div className="mb-1 flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-widest text-[#E10600]">
+              <span className="inline-block h-2 w-2 bg-[#E10600]" />
               Driver 1
             </div>
             <select
               aria-label="Select Driver 1"
               value={entryAId ?? ""}
               onChange={(e) => setSelectedEntryAId(Number(e.target.value))}
-              className="min-w-[200px] rounded-xl border border-[#00F0FF]/40 bg-[#0A0F1A] px-3 py-2 font-mono text-xs text-white focus:border-[#00F0FF] focus:outline-none"
+              className="min-w-[200px] border border-[#E10600]/60 bg-[#0A0B0D] px-3 py-2 font-mono text-xs text-white focus:border-[#E10600] focus:outline-none"
             >
               {entries.map((entry) => (
                 <option key={entry.race_entry_id} value={entry.race_entry_id}>
@@ -495,21 +488,21 @@ export function TelemetryChartsPanel({
             type="button"
             onClick={swapDrivers}
             title="Swap drivers"
-            className="mt-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-300 transition hover:border-[#00F0FF]/60 hover:text-[#00F0FF]"
+            className="mt-4 inline-flex h-9 w-9 items-center justify-center border border-white/[0.16] bg-[#0A0B0D] text-slate-300 transition hover:border-[#E10600] hover:text-white"
           >
             <ArrowLeftRight className="h-4 w-4" />
           </button>
 
           <div>
-            <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#FFB800]">
-              <span className="h-2 w-2 rounded-full bg-[#FFB800] shadow-[0_0_8px_#FFB800]" />
+            <div className="mb-1 flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-widest text-[#FCD116]">
+              <span className="inline-block h-2 w-2 bg-[#FCD116]" />
               Driver 2
             </div>
             <select
               aria-label="Select Driver 2"
               value={entryBId ?? ""}
               onChange={(e) => setSelectedEntryBId(Number(e.target.value))}
-              className="min-w-[200px] rounded-xl border border-[#FFB800]/40 bg-[#0A0F1A] px-3 py-2 font-mono text-xs text-white focus:border-[#FFB800] focus:outline-none"
+              className="min-w-[200px] border border-[#FCD116]/60 bg-[#0A0B0D] px-3 py-2 font-mono text-xs text-white focus:border-[#FCD116] focus:outline-none"
             >
               {entries.map((entry) => (
                 <option key={entry.race_entry_id} value={entry.race_entry_id}>
@@ -523,14 +516,14 @@ export function TelemetryChartsPanel({
 
         {/* Filter Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex rounded-xl border border-white/10 bg-[#07090E]/80 p-1 font-mono text-[11px]">
+          <div className="inline-flex border border-white/[0.14] bg-[#0A0B0D] font-mono text-[10px] uppercase tracking-wider">
             <button
               type="button"
               onClick={() => setCleanPaceOnly(true)}
-              className={`rounded-lg px-3 py-1.5 transition ${
+              className={`px-3 py-1.5 transition ${
                 cleanPaceOnly
-                  ? "bg-[#00F0FF]/15 font-semibold text-[#00F0FF] shadow-[inset_0_0_0_1px_rgba(0,240,255,0.4)]"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-[#E10600] font-bold text-white"
+                  : "text-slate-400 hover:text-white"
               }`}
             >
               CLEAN PACE
@@ -538,25 +531,25 @@ export function TelemetryChartsPanel({
             <button
               type="button"
               onClick={() => setCleanPaceOnly(false)}
-              className={`rounded-lg px-3 py-1.5 transition ${
+              className={`px-3 py-1.5 transition ${
                 !cleanPaceOnly
-                  ? "bg-[#FFB800]/15 font-semibold text-[#FFB800] shadow-[inset_0_0_0_1px_rgba(255,184,0,0.4)]"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-[#FCD116] font-bold text-[#0A0B0D]"
+                  : "text-slate-400 hover:text-white"
               }`}
             >
               ALL LAPS
             </button>
           </div>
 
-          <span className="rounded-xl border border-white/10 bg-[#0A0F1A]/90 px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-slate-300">
+          <span className="border border-white/[0.14] bg-[#0A0B0D] px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-slate-300">
             {raceName || "SELECT RACE"}
           </span>
 
           {isLive && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/45 bg-emerald-400/12 px-3 py-1.5 font-mono text-[11px] font-semibold text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 border border-[#00D2BE] bg-[#00D2BE]/12 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#00D2BE]">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00D2BE] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00D2BE]" />
               </span>
               LIVE{liveLap !== null ? ` L${liveLap}${totalLaps ? `/${totalLaps}` : ""}` : ""}
             </span>
@@ -565,65 +558,65 @@ export function TelemetryChartsPanel({
       </section>
 
       {error && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-rose-500/40 bg-rose-950/35 px-4 py-3 font-mono text-xs text-rose-200">
-          <ShieldAlert className="h-4 w-4 shrink-0 text-rose-400" />
+        <div className="flex items-center gap-2.5 border border-[#E10600]/60 bg-[#E10600]/10 px-4 py-3 font-mono text-xs text-white">
+          <ShieldAlert className="h-4 w-4 shrink-0 text-[#E10600]" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Comparison KPI Strip */}
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="glass-panel rounded-2xl px-4 py-3 font-mono tabular-nums">
-          <div className="mb-1 flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-slate-400">
-            <Clock className="h-3 w-3 text-[#00F0FF]" />
+        <div className="glass-panel px-4 py-3 font-mono tabular-nums">
+          <div className="mb-1 flex items-center gap-1.5 text-[9px] uppercase tracking-widest text-slate-400">
+            <Clock className="h-3 w-3 text-[#E10600]" />
             {driverALabel} Best Lap
           </div>
-          <div className="text-lg font-bold text-[#00F0FF]">
+          <div className="font-display text-2xl font-extrabold italic text-[#E10600]">
             {formatLapTime(summaryStats.bestA)}
           </div>
         </div>
 
-        <div className="glass-panel rounded-2xl px-4 py-3 font-mono tabular-nums">
-          <div className="mb-1 flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-slate-400">
-            <Clock className="h-3 w-3 text-[#FFB800]" />
+        <div className="glass-panel px-4 py-3 font-mono tabular-nums">
+          <div className="mb-1 flex items-center gap-1.5 text-[9px] uppercase tracking-widest text-slate-400">
+            <Clock className="h-3 w-3 text-[#FCD116]" />
             {driverBLabel} Best Lap
           </div>
-          <div className="text-lg font-bold text-[#FFB800]">
+          <div className="font-display text-2xl font-extrabold italic text-[#FCD116]">
             {formatLapTime(summaryStats.bestB)}
           </div>
         </div>
 
-        <div className="glass-panel rounded-2xl px-4 py-3 font-mono tabular-nums">
-          <div className="mb-1 flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-slate-400">
-            <TrendingUp className="h-3 w-3 text-[#00F0FF]" />
+        <div className="glass-panel px-4 py-3 font-mono tabular-nums">
+          <div className="mb-1 flex items-center gap-1.5 text-[9px] uppercase tracking-widest text-slate-400">
+            <TrendingUp className="h-3 w-3 text-white" />
             Cumulative Delta ({driverALabel} − {driverBLabel})
           </div>
           <div
-            className={`text-lg font-bold ${
+            className={`font-display text-2xl font-extrabold italic ${
               summaryStats.totalDelta !== null && summaryStats.totalDelta <= 0
-                ? "text-[#00F0FF]"
-                : "text-[#FFB800]"
+                ? "text-[#E10600]"
+                : "text-[#FCD116]"
             }`}
           >
             {formatDelta(summaryStats.totalDelta)}
           </div>
         </div>
 
-        <div className="glass-panel rounded-2xl px-4 py-3 font-mono tabular-nums">
-          <div className="mb-1 flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-slate-400">
-            <Layers className="h-3 w-3 text-[#FFB800]" />
+        <div className="glass-panel px-4 py-3 font-mono tabular-nums">
+          <div className="mb-1 flex items-center gap-1.5 text-[9px] uppercase tracking-widest text-slate-400">
+            <Layers className="h-3 w-3 text-white" />
             Faster Laps Split
           </div>
-          <div className="flex items-baseline gap-2 text-lg font-bold">
-            <span className="text-[#00F0FF]">{summaryStats.aFasterLaps}L</span>
-            <span className="text-xs text-slate-500">vs</span>
-            <span className="text-[#FFB800]">{summaryStats.bFasterLaps}L</span>
+          <div className="flex items-baseline gap-2 font-display text-2xl font-extrabold italic">
+            <span className="text-[#E10600]">{summaryStats.aFasterLaps}L</span>
+            <span className="font-mono text-xs not-italic text-slate-500">vs</span>
+            <span className="text-[#FCD116]">{summaryStats.bFasterLaps}L</span>
           </div>
         </div>
       </section>
 
       {loading && !chartsData ? (
-        <div className="glass-panel flex h-[360px] items-center justify-center rounded-2xl font-mono text-xs text-[#00F0FF]">
+        <div className="glass-panel flex h-[360px] items-center justify-center font-mono text-xs uppercase tracking-widest text-slate-300">
           <span className="animate-pulse">
             LOADING LAP-BY-LAP TELEMETRY &amp; SECTOR SPLITS...
           </span>
@@ -634,14 +627,13 @@ export function TelemetryChartsPanel({
           <section className="glass-panel rounded-2xl p-4 lg:p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <Activity className="h-4 w-4 text-[#00F0FF]" />
+                <Activity className="h-4 w-4 text-[#E10600]" />
                 <div>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00F0FF]">
-                    Lap-by-Lap Pace Comparison
+                  <h2 className="font-display text-sm font-bold italic uppercase tracking-[0.14em] text-white">
+                    Lap-by-Lap Pace <span className="text-[#E10600]">{"//"}</span> Comparison
                   </h2>
-                  <p className="font-mono text-[11px] text-slate-400">
-                    {driverALabel} vs {driverBLabel} • Dashed vertical lines mark{" "}
-                    {driverALabel} pit transitions
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    {driverALabel} (Red) vs {driverBLabel} (Yellow) • Vertical lines mark pit transitions
                   </p>
                 </div>
               </div>
@@ -694,12 +686,12 @@ export function TelemetryChartsPanel({
                     <ReferenceLine
                       key={`pit-${marker.lap}`}
                       x={marker.lap}
-                      stroke="rgba(0,240,255,0.35)"
+                      stroke="rgba(225,6,0,0.45)"
                       strokeDasharray="4 4"
                       label={{
                         value: `PIT L${marker.lap}`,
                         position: "top",
-                        fill: "#00F0FF",
+                        fill: "#E10600",
                         fontSize: 9,
                         fontFamily: "monospace",
                       }}
@@ -708,12 +700,12 @@ export function TelemetryChartsPanel({
                   {isLive && liveLap !== null && (
                     <ReferenceLine
                       x={liveLap}
-                      stroke="#34D399"
+                      stroke="#00D2BE"
                       strokeWidth={2}
                       label={{
                         value: `LIVE L${liveLap}`,
                         position: "top",
-                        fill: "#34D399",
+                        fill: "#00D2BE",
                         fontSize: 10,
                         fontFamily: "monospace",
                       }}
@@ -749,12 +741,11 @@ export function TelemetryChartsPanel({
               <div className="mb-4 flex items-center gap-2.5">
                 <TrendingUp className="h-4 w-4 text-[#FFB800]" />
                 <div>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FFB800]">
-                    Lap-Time Delta ({driverALabel} − {driverBLabel})
+                  <h2 className="font-display text-sm font-bold italic uppercase tracking-[0.14em] text-white">
+                    Lap-Time Delta <span className="text-[#FCD116]">{"//"}</span> {driverALabel} − {driverBLabel}
                   </h2>
-                  <p className="font-mono text-[11px] text-slate-400">
-                    Below 0s = {driverALabel} faster (cyan) • Above 0s ={" "}
-                    {driverBLabel} faster (amber)
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    Below 0s = {driverALabel} faster (Red) • Above 0s = {driverBLabel} faster (Yellow)
                   </p>
                 </div>
               </div>
@@ -804,10 +795,10 @@ export function TelemetryChartsPanel({
             <section className="glass-panel flex flex-col rounded-2xl p-4 lg:p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <BarChart3 className="h-4 w-4 text-[#00F0FF]" />
+                  <BarChart3 className="h-4 w-4 text-[#E10600]" />
                   <div>
-                    <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00F0FF]">
-                      Sector Splits Comparison
+                    <h2 className="font-display text-sm font-bold italic uppercase tracking-[0.14em] text-white">
+                      Sector Splits <span className="text-[#E10600]">{"//"}</span> Comparison
                     </h2>
                     <p className="font-mono text-[11px] text-slate-400">
                       {sectorMode === "best"
@@ -817,14 +808,14 @@ export function TelemetryChartsPanel({
                   </div>
                 </div>
 
-                <div className="inline-flex rounded-lg border border-white/10 bg-[#07090E]/80 p-0.5 font-mono text-[10px]">
+                <div className="inline-flex border border-white/[0.14] bg-[#0A0B0D] font-mono text-[10px]">
                   <button
                     type="button"
                     onClick={() => setSectorMode("best")}
-                    className={`rounded-md px-2.5 py-1 transition ${
+                    className={`px-2.5 py-1 transition ${
                       sectorMode === "best"
-                        ? "bg-[#00F0FF]/15 font-semibold text-[#00F0FF]"
-                        : "text-slate-400 hover:text-slate-200"
+                        ? "bg-[#E10600] font-bold text-white"
+                        : "text-slate-400 hover:text-white"
                     }`}
                   >
                     BEST
@@ -832,10 +823,10 @@ export function TelemetryChartsPanel({
                   <button
                     type="button"
                     onClick={() => setSectorMode("avg")}
-                    className={`rounded-md px-2.5 py-1 transition ${
+                    className={`px-2.5 py-1 transition ${
                       sectorMode === "avg"
-                        ? "bg-[#FFB800]/15 font-semibold text-[#FFB800]"
-                        : "text-slate-400 hover:text-slate-200"
+                        ? "bg-[#FCD116] font-bold text-[#0A0B0D]"
+                        : "text-slate-400 hover:text-white"
                     }`}
                   >
                     AVG
@@ -898,8 +889,8 @@ export function TelemetryChartsPanel({
                       <div
                         className={`mt-0.5 text-xs font-bold ${
                           delta !== null && delta <= 0
-                            ? "text-[#00F0FF]"
-                            : "text-[#FFB800]"
+                            ? "text-[#E10600]"
+                            : "text-[#FCD116]"
                         }`}
                       >
                         {formatDelta(delta)}
@@ -916,8 +907,8 @@ export function TelemetryChartsPanel({
             <div className="mb-4 flex items-center gap-2.5">
               <Disc3 className="h-4 w-4 text-[#FFB800]" />
               <div>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FFB800]">
-                  Tyre Degradation Curve &amp; Stint Profiles
+                <h2 className="font-display text-sm font-bold italic uppercase tracking-[0.14em] text-white">
+                  Tyre Degradation <span className="text-[#FCD116]">{"//"}</span> Stint Profiles
                 </h2>
                 <p className="font-mono text-[11px] text-slate-400">
                   Average clean lap time plotted against tyre age (laps on set)
@@ -977,12 +968,12 @@ export function TelemetryChartsPanel({
                   {isLive && liveLap !== null && (
                     <ReferenceLine
                       x={liveLap}
-                      stroke="#34D399"
+                      stroke="#00D2BE"
                       strokeWidth={2}
                       label={{
                         value: `LIVE L${liveLap}`,
                         position: "top",
-                        fill: "#34D399",
+                        fill: "#00D2BE",
                         fontSize: 10,
                         fontFamily: "monospace",
                       }}

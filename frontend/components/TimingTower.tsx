@@ -1,11 +1,8 @@
 "use client";
 
-import { Activity, Disc, Timer } from "lucide-react";
-import {
-  formatLapTime,
-  getTeamAccent,
-  getTyreBadgeStyle,
-} from "@/lib/formatters";
+import { Activity, Timer } from "lucide-react";
+import { TyreSidewallBadge } from "@/components/TyreSidewallBadge";
+import { formatLapTime, getTeamAccent } from "@/lib/formatters";
 import type { TelemetryEntry } from "@/types/telemetry";
 
 interface TimingTowerProps {
@@ -39,51 +36,50 @@ export function TimingTower({
   }, null);
 
   return (
-    <section className="glass-panel flex h-full flex-col rounded-2xl overflow-hidden">
-      <header className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+    <section className="glass-panel flex h-full flex-col overflow-hidden">
+      <header className="flex items-center justify-between border-b border-white/[0.14] px-4 py-2.5">
         <div className="flex items-center gap-2.5">
           {isLive ? (
             <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34D399]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00D2BE] opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#00D2BE]" />
             </span>
           ) : (
-            <span className="flex h-2 w-2 rounded-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]" />
+            <span className="inline-block h-4 w-1 bg-[#E10600]" />
           )}
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00F0FF]">
-              Live Telemetry Timing Tower
+            <h2 className="font-display text-sm font-bold italic uppercase tracking-[0.14em] text-white">
+              Timing Tower <span className="text-[#E10600]">{"//"}</span> Classification
             </h2>
-            <p className="text-[11px] text-slate-400">
+            <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
               {liveLap !== null
-                ? `Streaming Lap ${liveLap}${totalLaps ? ` / ${totalLaps}` : ""} • Intervals & tyre age`
-                : "Classification, tyre compounds, stint age & pace"}
+                ? `Lap ${liveLap}${totalLaps ? ` / ${totalLaps}` : ""} • Live Gaps & Tyre Age`
+                : "Pirelli Compound Rings, Stint Age & Pace"}
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 rounded-full border border-[#00F0FF]/25 bg-[#00F0FF]/10 px-2.5 py-1 font-mono text-[11px] tabular-nums text-[#00F0FF]">
-          <Activity className="h-3 w-3" />
+        <div className="flex items-center gap-1.5 border border-white/[0.14] bg-[#0A0B0D] px-2.5 py-1 font-mono text-[10px] tabular-nums text-[#F1F5F9]">
+          <Activity className="h-3 w-3 text-[#E10600]" />
           <span>{entries.length} CARS</span>
         </div>
       </header>
 
-      <div className="grid grid-cols-[44px_1fr_56px_52px_80px_76px] items-center gap-2 border-b border-white/10 bg-[#0A0E17]/90 px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+      <div className="grid grid-cols-[40px_1fr_70px_78px_72px] items-center gap-2 border-b border-white/[0.14] bg-[#0A0B0D] px-3 py-2 font-mono text-[9px] font-semibold uppercase tracking-widest text-slate-400">
         <span>POS</span>
         <span>DRIVER / TEAM</span>
         <span className="text-center">TYRE</span>
-        <span className="text-right">AGE</span>
         <span className="text-right">BEST</span>
         <span className="text-right">{isLive ? "GAP" : "LAST"}</span>
       </div>
 
-      <div className="flex-1 overflow-y-auto divide-y divide-white/[0.05]">
+      <div className="flex-1 divide-y divide-white/[0.08] overflow-y-auto">
         {loading ? (
-          <div className="flex h-64 items-center justify-center font-mono text-xs text-slate-400">
-            SYNCING TELEMETRY STREAM...
+          <div className="flex h-64 items-center justify-center font-mono text-xs uppercase tracking-widest text-slate-400">
+            Syncing Telemetry Stream...
           </div>
         ) : entries.length === 0 ? (
           <div className="flex h-64 items-center justify-center px-4 text-center font-mono text-xs text-slate-400">
-            No telemetry rows recorded for this race. Select the ingested 2024 Bahrain Grand Prix.
+            No telemetry rows recorded for this race.
           </div>
         ) : (
           entries.map((entry, idx) => {
@@ -92,26 +88,29 @@ export function TimingTower({
             const isSessionFastest =
               fastestBestLap !== null && entry.best_lap_time === fastestBestLap;
             const teamColor = getTeamAccent(entry.team);
-            const tyre = getTyreBadgeStyle(entry.current_compound);
 
             return (
               <button
                 key={entry.race_entry_id}
                 type="button"
                 onClick={() => onSelectEntry(entry)}
-                className={`grid w-full grid-cols-[44px_1fr_56px_52px_80px_76px] items-center gap-2 px-3 py-2.5 text-left transition-colors ${
+                className={`relative grid w-full grid-cols-[40px_1fr_70px_78px_72px] items-center gap-2 px-3 py-2 text-left transition-colors ${
                   isSelected
-                    ? "bg-[#00F0FF]/12 ring-1 ring-inset ring-[#00F0FF]/45"
+                    ? "bg-[#E10600]/[0.12]"
                     : "hover:bg-white/[0.04]"
                 }`}
               >
-                <div className="flex items-center gap-1.5 font-mono tabular-nums">
+                {isSelected && (
+                  <span className="absolute bottom-0 left-0 top-0 w-[3px] bg-[#E10600]" />
+                )}
+
+                <div className="font-mono tabular-nums">
                   <span
-                    className={`w-6 text-xs font-bold ${
+                    className={`font-display text-sm font-extrabold italic ${
                       pos === 1
-                        ? "text-[#00F0FF]"
+                        ? "text-[#E10600]"
                         : pos <= 3
-                          ? "text-[#FFB800]"
+                          ? "text-[#FCD116]"
                           : "text-slate-300"
                     }`}
                   >
@@ -121,48 +120,43 @@ export function TimingTower({
 
                 <div className="flex min-w-0 items-center gap-2">
                   <span
-                    className="h-6 w-1 shrink-0 rounded-full"
+                    className="h-6 w-[3px] shrink-0"
                     style={{ backgroundColor: teamColor }}
                   />
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[11px] tabular-nums text-slate-400">
-                        #{entry.driver_number}
+                      <span className="font-mono text-[10px] tabular-nums text-slate-500">
+                        {String(entry.driver_number).padStart(2, "0")}
                       </span>
-                      <span className="truncate text-xs font-semibold text-slate-100">
+                      <span className="truncate font-mono text-[11px] font-semibold text-[#F1F5F9]">
                         {entry.driver_name}
                       </span>
                     </div>
-                    <div className="truncate text-[10px] text-slate-400">
+                    <div className="truncate font-mono text-[9px] uppercase tracking-wider text-slate-500">
                       {entry.team}
                     </div>
                   </div>
                 </div>
 
                 <div className="flex justify-center">
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider ${tyre.ring} ${tyre.bg} ${tyre.text}`}
-                  >
-                    <Disc className="h-2.5 w-2.5" />
-                    {tyre.code}
-                  </span>
-                </div>
-
-                <div className="text-right font-mono text-[11px] tabular-nums text-[#FFB800]">
-                  {entry.stint_age}L
+                  <TyreSidewallBadge
+                    compound={entry.current_compound}
+                    age={entry.stint_age}
+                    size="sm"
+                  />
                 </div>
 
                 <div
                   className={`text-right font-mono text-[11px] tabular-nums ${
                     isSessionFastest
-                      ? "font-semibold text-[#00F0FF]"
-                      : "text-slate-200"
+                      ? "font-bold text-[#FCD116]"
+                      : "text-[#F1F5F9]"
                   }`}
                 >
                   {formatLapTime(entry.best_lap_time)}
                 </div>
 
-                <div className="text-right font-mono text-[11px] tabular-nums text-slate-400">
+                <div className="text-right font-mono text-[10px] tabular-nums text-slate-400">
                   {isLive && entry.gap_to_leader !== undefined
                     ? formatGap(entry.gap_to_leader, pos)
                     : formatLapTime(entry.last_lap_time)}
@@ -173,12 +167,12 @@ export function TimingTower({
         )}
       </div>
 
-      <footer className="flex items-center justify-between border-t border-white/10 bg-[#080B12]/90 px-4 py-2 font-mono text-[10px] text-slate-400">
+      <footer className="flex items-center justify-between border-t border-white/[0.14] bg-[#0A0B0D] px-4 py-2 font-mono text-[9px] uppercase tracking-widest text-slate-400">
         <span className="flex items-center gap-1.5">
-          <Timer className="h-3 w-3 text-[#00F0FF]" />
-          <span className="text-[#00F0FF]">CYAN</span> = SESSION BEST LAP
+          <Timer className="h-3 w-3 text-[#FCD116]" />
+          <span className="text-[#FCD116]">YELLOW</span> = FASTEST LAP
         </span>
-        <span>CLICK ROW TO FOCUS CAR</span>
+        <span>CLICK ROW TO LOCK CAR</span>
       </footer>
     </section>
   );

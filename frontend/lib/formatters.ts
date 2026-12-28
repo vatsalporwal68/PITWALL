@@ -11,7 +11,7 @@ export function formatLapTime(seconds: number | null): string {
 export function getTeamAccent(team: string): string {
   const t = team.toLowerCase();
   if (t.includes("red bull")) return "#3671C6";
-  if (t.includes("ferrari")) return "#E8002D";
+  if (t.includes("ferrari")) return "#E10600";
   if (t.includes("mercedes")) return "#00D2BE";
   if (t.includes("mclaren")) return "#FF8000";
   if (t.includes("aston")) return "#229971";
@@ -20,12 +20,13 @@ export function getTeamAccent(team: string): string {
   if (t.includes("williams")) return "#64C4FF";
   if (t.includes("alpine")) return "#FF87BC";
   if (t.includes("sauber") || t.includes("kick")) return "#52E252";
-  return "#00F0FF";
+  return "#F1F5F9";
 }
 
 export function getTyreBadgeStyle(compound: string): {
   code: string;
   label: string;
+  hex: string;
   ring: string;
   text: string;
   bg: string;
@@ -35,51 +36,57 @@ export function getTyreBadgeStyle(compound: string): {
     return {
       code: "S",
       label: "SOFT",
-      ring: "border-[#FF3B5C]/70 shadow-[0_0_10px_rgba(255,59,92,0.35)]",
-      text: "text-[#FF3B5C]",
-      bg: "bg-[#FF3B5C]/15",
+      hex: "#E10600",
+      ring: "border-[#E10600]",
+      text: "text-[#E10600]",
+      bg: "bg-[#E10600]/12",
     };
   }
   if (c === "medium") {
     return {
       code: "M",
       label: "MED",
-      ring: "border-[#FFB800]/75 shadow-[0_0_10px_rgba(255,184,0,0.35)]",
-      text: "text-[#FFB800]",
-      bg: "bg-[#FFB800]/15",
+      hex: "#FCD116",
+      ring: "border-[#FCD116]",
+      text: "text-[#FCD116]",
+      bg: "bg-[#FCD116]/12",
     };
   }
   if (c === "hard") {
     return {
       code: "H",
       label: "HARD",
-      ring: "border-[#E2E8F0]/70 shadow-[0_0_10px_rgba(226,232,240,0.22)]",
+      hex: "#F1F5F9",
+      ring: "border-[#F1F5F9]",
       text: "text-[#F1F5F9]",
-      bg: "bg-white/10",
+      bg: "bg-[#F1F5F9]/12",
     };
   }
   if (c === "intermediate") {
     return {
       code: "I",
       label: "INT",
-      ring: "border-[#22C55E]/70",
-      text: "text-[#22C55E]",
-      bg: "bg-[#22C55E]/15",
+      hex: "#00D2BE",
+      ring: "border-[#00D2BE]",
+      text: "text-[#00D2BE]",
+      bg: "bg-[#00D2BE]/12",
     };
   }
   if (c === "wet") {
     return {
       code: "W",
       label: "WET",
-      ring: "border-[#38BDF8]/70",
+      hex: "#38BDF8",
+      ring: "border-[#38BDF8]",
       text: "text-[#38BDF8]",
-      bg: "bg-[#38BDF8]/15",
+      bg: "bg-[#38BDF8]/12",
     };
   }
   return {
     code: "?",
     label: compound.toUpperCase().slice(0, 4) || "UNK",
-    ring: "border-white/25",
+    hex: "#94A3B8",
+    ring: "border-white/30",
     text: "text-slate-300",
     bg: "bg-white/5",
   };

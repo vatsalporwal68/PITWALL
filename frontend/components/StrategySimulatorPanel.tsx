@@ -25,6 +25,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { TyreSidewallBadge } from "@/components/TyreSidewallBadge";
 import { formatLapTime } from "@/lib/formatters";
 import type {
   PitStopStrategyResponse,
@@ -41,8 +42,8 @@ interface StrategySimulatorPanelProps {
   defaultEntryId: number | null;
 }
 
-const ACTUAL_COLOR = "#00F0FF";
-const SIMULATED_COLOR = "#FFB800";
+const ACTUAL_COLOR = "#F1F5F9";
+const SIMULATED_COLOR = "#E10600";
 
 const COMPOUNDS: {
   id: SimulatorCompound;
@@ -53,23 +54,20 @@ const COMPOUNDS: {
   {
     id: "SOFT",
     label: "SOFT",
-    activeClass:
-      "border-[#FF3B5C] bg-[#FF3B5C]/15 text-[#FF3B5C] shadow-[0_0_16px_rgba(255,59,92,0.28)]",
-    dotColor: "#FF3B5C",
+    activeClass: "border-[#E10600] bg-[#E10600]/15 text-[#E10600]",
+    dotColor: "#E10600",
   },
   {
     id: "MEDIUM",
     label: "MEDIUM",
-    activeClass:
-      "border-[#FFB800] bg-[#FFB800]/15 text-[#FFB800] shadow-[0_0_16px_rgba(255,184,0,0.28)]",
-    dotColor: "#FFB800",
+    activeClass: "border-[#FCD116] bg-[#FCD116]/15 text-[#FCD116]",
+    dotColor: "#FCD116",
   },
   {
     id: "HARD",
     label: "HARD",
-    activeClass:
-      "border-[#E2E8F0] bg-white/12 text-white shadow-[0_0_16px_rgba(226,232,240,0.2)]",
-    dotColor: "#E2E8F0",
+    activeClass: "border-[#F1F5F9] bg-white/12 text-white",
+    dotColor: "#F1F5F9",
   },
 ];
 
@@ -109,8 +107,8 @@ function SimTooltip({
   if (!active || !payload || payload.length === 0) return null;
 
   return (
-    <div className="rounded-xl border border-[#00F0FF]/30 bg-[#07090E]/95 px-3 py-2.5 font-mono text-[11px] tabular-nums shadow-[0_12px_32px_rgba(0,0,0,0.75)] backdrop-blur-md">
-      <div className="mb-1.5 border-b border-white/10 pb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-300">
+    <div className="border border-white/[0.16] border-l-2 border-l-[#E10600] bg-[#0A0B0D]/95 px-3 py-2 font-mono text-[11px] tabular-nums shadow-[0_12px_28px_rgba(0,0,0,0.85)]">
+      <div className="mb-1.5 border-b border-white/[0.12] pb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-300">
         Lap {label}
       </div>
       <div className="space-y-1">
@@ -281,15 +279,15 @@ export function StrategySimulatorPanel({
       {/* Top Grid: Interactive Controls + Predicted Rejoin Card */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         {/* Interactive Strategy Controls */}
-        <section className="glass-panel flex flex-col gap-5 rounded-2xl p-5 xl:col-span-7">
+        <section className="glass-panel flex flex-col gap-5 p-5 xl:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <SlidersHorizontal className="h-4 w-4 text-[#00F0FF]" />
+              <SlidersHorizontal className="h-4 w-4 text-[#E10600]" />
               <div>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00F0FF]">
-                  Interactive Pit-Stop Strategy Controls
+                <h2 className="font-display text-sm font-bold italic uppercase tracking-[0.14em] text-white">
+                  Pit-Stop Strategy <span className="text-[#E10600]">{"//"}</span> Controls
                 </h2>
-                <p className="font-mono text-[11px] text-slate-400">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                   {raceName} • Calibrated from MySQL tyre degradation slopes
                 </p>
               </div>
@@ -299,7 +297,7 @@ export function StrategySimulatorPanel({
               aria-label="Select Driver for Strategy Simulation"
               value={activeEntryId ?? ""}
               onChange={(e) => setSelectedEntryId(Number(e.target.value))}
-              className="min-w-[200px] rounded-xl border border-[#00F0FF]/40 bg-[#0A0F1A] px-3 py-2 font-mono text-xs text-white focus:border-[#00F0FF] focus:outline-none"
+              className="min-w-[200px] border border-white/[0.18] bg-[#0A0B0D] px-3 py-2 font-mono text-xs text-white focus:border-[#E10600] focus:outline-none"
             >
               {entries.map((entry) => (
                 <option key={entry.race_entry_id} value={entry.race_entry_id}>
@@ -311,19 +309,19 @@ export function StrategySimulatorPanel({
           </div>
 
           {/* Sliders Row */}
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {/* Pit-Stop Lap Slider */}
-            <div className="rounded-xl border border-white/10 bg-[#0A0F1A]/85 p-4">
+            <div className="border border-white/[0.14] bg-[#0A0B0D] p-4">
               <div className="mb-2.5 flex items-baseline justify-between font-mono">
                 <label
                   htmlFor="pit-lap-slider"
-                  className="text-[11px] uppercase tracking-widest text-slate-300"
+                  className="text-[10px] uppercase tracking-widest text-slate-300"
                 >
                   Pit-Stop Lap
                 </label>
-                <span className="text-lg font-bold tabular-nums text-[#00F0FF]">
+                <span className="font-display text-2xl font-extrabold italic tabular-nums text-[#E10600]">
                   L{effectivePitLap}
-                  <span className="text-xs font-normal text-slate-500">
+                  <span className="font-mono text-xs font-normal not-italic text-slate-500">
                     /{totalLaps || 57}
                   </span>
                 </span>
@@ -336,25 +334,25 @@ export function StrategySimulatorPanel({
                 step={1}
                 value={effectivePitLap}
                 onChange={(e) => setPitLap(Number(e.target.value))}
-                className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-[#00F0FF]"
+                className="h-1.5 w-full cursor-pointer appearance-none bg-white/15 accent-[#E10600]"
               />
-              <div className="mt-1.5 flex justify-between font-mono text-[10px] text-slate-500">
-                <span>LAP 2 (EARLY UNDERCUT)</span>
+              <div className="mt-1.5 flex justify-between font-mono text-[9px] uppercase tracking-wider text-slate-500">
+                <span>LAP 2 (UNDERCUT)</span>
                 <span>LAP {maxPitLap}</span>
               </div>
             </div>
 
             {/* Pit Loss Slider */}
-            <div className="rounded-xl border border-white/10 bg-[#0A0F1A]/85 p-4">
+            <div className="border border-white/[0.14] bg-[#0A0B0D] p-4">
               <div className="mb-2.5 flex items-baseline justify-between font-mono">
                 <label
                   htmlFor="pit-loss-slider"
-                  className="text-[11px] uppercase tracking-widest text-slate-300"
+                  className="text-[10px] uppercase tracking-widest text-slate-300"
                 >
                   Pit-Lane Time Loss
                 </label>
-                <span className="text-lg font-bold tabular-nums text-[#FFB800]">
-                  {pitLoss.toFixed(1)}s
+                <span className="font-display text-2xl font-extrabold italic tabular-nums text-[#FCD116]">
+                  {pitLoss.toFixed(1)}S
                 </span>
               </div>
               <input
@@ -365,21 +363,21 @@ export function StrategySimulatorPanel({
                 step={0.5}
                 value={pitLoss}
                 onChange={(e) => setPitLoss(Number(e.target.value))}
-                className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-[#FFB800]"
+                className="h-1.5 w-full cursor-pointer appearance-none bg-white/15 accent-[#FCD116]"
               />
-              <div className="mt-1.5 flex justify-between font-mono text-[10px] text-slate-500">
-                <span>16.0s (VSC / SC)</span>
+              <div className="mt-1.5 flex justify-between font-mono text-[9px] uppercase tracking-wider text-slate-500">
+                <span>16.0s (VSC)</span>
                 <span>22.0s STD</span>
                 <span>30.0s</span>
               </div>
             </div>
           </div>
 
-          {/* Compound Selector Buttons */}
+          {/* Compound Selector Buttons with Pirelli Sidewall Rings */}
           <div>
             <div className="mb-2 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-slate-400">
-              <Disc3 className="h-3.5 w-3.5 text-[#FFB800]" />
-              Select New Tyre Compound
+              <Disc3 className="h-3.5 w-3.5 text-[#E10600]" />
+              Select New Pirelli Compound
             </div>
             <div className="grid grid-cols-3 gap-2.5">
               {COMPOUNDS.map((c) => {
@@ -390,21 +388,18 @@ export function StrategySimulatorPanel({
                     key={c.id}
                     type="button"
                     onClick={() => setCompound(c.id)}
-                    className={`flex flex-col items-center justify-center rounded-xl border px-3 py-3 font-mono transition ${
+                    className={`flex flex-col items-center justify-center gap-1.5 border px-3 py-3 font-mono transition ${
                       active
                         ? c.activeClass
-                        : "border-white/10 bg-[#0A0F1A]/80 text-slate-400 hover:border-white/25 hover:text-slate-200"
+                        : "border-white/[0.14] bg-[#0A0B0D] text-slate-400 hover:border-white/35 hover:text-white"
                     }`}
                   >
-                    <div className="flex items-center gap-2 text-xs font-bold tracking-widest">
-                      <span
-                        className="h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: c.dotColor }}
-                      />
+                    <TyreSidewallBadge compound={c.id} size="md" />
+                    <div className="font-display text-sm font-bold italic tracking-widest">
                       {c.label}
                     </div>
-                    <div className="mt-1 text-[10px] tabular-nums opacity-80">
-                      {deg !== undefined ? `+${deg.toFixed(3)}s/L deg` : "DB slope"}
+                    <div className="text-[10px] tabular-nums opacity-85">
+                      {deg !== undefined ? `+${deg.toFixed(3)}s/L` : "DB slope"}
                     </div>
                   </button>
                 );
@@ -414,57 +409,57 @@ export function StrategySimulatorPanel({
         </section>
 
         {/* Predicted Rejoin Position & Traffic Card */}
-        <section className="glass-panel flex flex-col justify-between gap-4 rounded-2xl p-5 xl:col-span-5">
+        <section className="glass-panel flex flex-col justify-between gap-4 p-5 xl:col-span-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <Flag className="h-4 w-4 text-[#FFB800]" />
+              <Flag className="h-4 w-4 text-[#FCD116]" />
               <div>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FFB800]">
-                  Predicted Rejoin Window
+                <h2 className="font-display text-sm font-bold italic uppercase tracking-[0.14em] text-white">
+                  Rejoin Window <span className="text-[#FCD116]">{"//"}</span> Traffic
                 </h2>
-                <p className="font-mono text-[11px] text-slate-400">
-                  Track position &amp; traffic exiting pit lane
+                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                  Track position exiting pit lane
                 </p>
               </div>
             </div>
             {loading && (
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#00F0FF]">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#FCD116]">
                 Simulating...
               </span>
             )}
           </div>
 
           <div className="grid grid-cols-2 gap-3 font-mono tabular-nums">
-            <div className="rounded-xl border border-[#00F0FF]/35 bg-[#00F0FF]/8 p-3.5 text-center">
-              <div className="text-[10px] uppercase tracking-widest text-slate-400">
+            <div className="border border-[#E10600]/60 bg-[#E10600]/10 p-3.5 text-center">
+              <div className="text-[9px] uppercase tracking-widest text-slate-300">
                 Rejoin Position
               </div>
-              <div className="mt-1 text-4xl font-bold text-[#00F0FF]">
+              <div className="font-display mt-1 text-5xl font-extrabold italic text-white">
                 P{result ? String(result.predicted_rejoin_position).padStart(2, "0") : "--"}
               </div>
-              <div className="mt-1 text-[10px] text-slate-400">
-                At Pit Exit L{effectivePitLap}
+              <div className="mt-1 text-[9px] uppercase tracking-wider text-slate-400">
+                Pit Exit L{effectivePitLap}
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#0A0F1A]/85 p-3.5 text-center">
-              <div className="text-[10px] uppercase tracking-widest text-slate-400">
+            <div className="border border-white/[0.14] bg-[#0A0B0D] p-3.5 text-center">
+              <div className="text-[9px] uppercase tracking-widest text-slate-400">
                 Race Time Delta
               </div>
               <div
-                className={`mt-2 text-2xl font-bold ${
+                className={`font-display mt-2 text-3xl font-extrabold italic ${
                   result === null
                     ? "text-slate-300"
                     : isGain
-                      ? "text-emerald-300"
-                      : "text-[#FFB800]"
+                      ? "text-[#00D2BE]"
+                      : "text-[#FCD116]"
                 }`}
               >
                 {result ? formatDelta(result.total_time_delta) : "--"}
               </div>
-              <div className="mt-1.5 text-[10px] text-slate-400">
+              <div className="mt-1.5 text-[9px] uppercase tracking-wider text-slate-400">
                 {result
-                  ? `Proj P${result.projected_finish_position} vs Actual P${result.actual_finish_position ?? "--"}`
+                  ? `Proj P${result.projected_finish_position} vs P${result.actual_finish_position ?? "--"}`
                   : "Sim − Actual"}
               </div>
             </div>
@@ -472,38 +467,38 @@ export function StrategySimulatorPanel({
 
           {/* Traffic Ahead / Behind */}
           <div className="space-y-2 font-mono text-[11px] tabular-nums">
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0A0F1A]/80 px-3.5 py-2.5">
+            <div className="flex items-center justify-between border border-white/[0.12] bg-[#0A0B0D] px-3.5 py-2.5">
               <span className="flex items-center gap-2 text-slate-400">
-                <ArrowUp className="h-3.5 w-3.5 text-[#FFB800]" />
+                <ArrowUp className="h-3.5 w-3.5 text-[#FCD116]" />
                 <span>
                   AHEAD:{" "}
-                  <strong className="text-slate-100">
+                  <strong className="text-white">
                     {result?.car_ahead
                       ? `P${result.car_ahead.position} #${result.car_ahead.driver_number} ${result.car_ahead.driver_name.split(" ").pop()?.toUpperCase()}`
                       : "CLEAR AIR"}
                   </strong>
                 </span>
               </span>
-              <span className="font-semibold text-[#FFB800]">
+              <span className="font-semibold text-[#FCD116]">
                 {result?.car_ahead
                   ? `-${result.car_ahead.gap_seconds.toFixed(3)}s`
                   : "--"}
               </span>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0A0F1A]/80 px-3.5 py-2.5">
+            <div className="flex items-center justify-between border border-white/[0.12] bg-[#0A0B0D] px-3.5 py-2.5">
               <span className="flex items-center gap-2 text-slate-400">
-                <ArrowDown className="h-3.5 w-3.5 text-[#00F0FF]" />
+                <ArrowDown className="h-3.5 w-3.5 text-[#E10600]" />
                 <span>
                   BEHIND:{" "}
-                  <strong className="text-slate-100">
+                  <strong className="text-white">
                     {result?.car_behind
                       ? `P${result.car_behind.position} #${result.car_behind.driver_number} ${result.car_behind.driver_name.split(" ").pop()?.toUpperCase()}`
                       : "CLEAR TRACK"}
                   </strong>
                 </span>
               </span>
-              <span className="font-semibold text-[#00F0FF]">
+              <span className="font-semibold text-[#E10600]">
                 {result?.car_behind
                   ? `+${result.car_behind.gap_seconds.toFixed(3)}s`
                   : "--"}
@@ -511,16 +506,15 @@ export function StrategySimulatorPanel({
             </div>
           </div>
 
-          {/* Total Time Readout */}
           {result && (
-            <div className="flex items-center justify-between border-t border-white/10 pt-2.5 font-mono text-[10px] tabular-nums text-slate-400">
+            <div className="flex items-center justify-between border-t border-white/[0.14] pt-2.5 font-mono text-[10px] tabular-nums text-slate-400">
               <span className="flex items-center gap-1">
-                <Clock className="h-3 w-3 text-[#00F0FF]" />
-                ACTUAL: <strong className="text-slate-200">{formatTotalTime(result.actual_total_time)}</strong>
+                <Clock className="h-3 w-3 text-white" />
+                ACTUAL: <strong className="text-white">{formatTotalTime(result.actual_total_time)}</strong>
               </span>
               <span className="flex items-center gap-1">
-                <Gauge className="h-3 w-3 text-[#FFB800]" />
-                SIM: <strong className="text-[#FFB800]">{formatTotalTime(result.simulated_total_time)}</strong>
+                <Gauge className="h-3 w-3 text-[#E10600]" />
+                SIM: <strong className="text-[#E10600]">{formatTotalTime(result.simulated_total_time)}</strong>
               </span>
             </div>
           )}
@@ -538,14 +532,20 @@ export function StrategySimulatorPanel({
       <section className="glass-panel rounded-2xl p-4 lg:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <TrendingUp className="h-4 w-4 text-[#00F0FF]" />
+            <TrendingUp className="h-4 w-4 text-[#E10600]" />
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00F0FF]">
-                {chartMode === "pace"
-                  ? "Actual vs. Simulated Race Pace"
-                  : "Cumulative Time Delta (Simulated − Actual)"}
+              <h2 className="font-display text-sm font-bold italic uppercase tracking-[0.14em] text-white">
+                {chartMode === "pace" ? (
+                  <>
+                    Actual vs Simulated <span className="text-[#E10600]">{"//"}</span> Race Pace
+                  </>
+                ) : (
+                  <>
+                    Cumulative Delta <span className="text-[#FCD116]">{"//"}</span> Sim − Actual
+                  </>
+                )}
               </h2>
-              <p className="font-mono text-[11px] text-slate-400">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                 {result
                   ? `${result.driver_name} • Pit L${result.pit_lap} onto ${result.new_compound} (+${result.selected_compound_deg_rate.toFixed(3)}s/L)`
                   : "Adjust sliders above to model a pit-stop strategy"}
@@ -553,14 +553,14 @@ export function StrategySimulatorPanel({
             </div>
           </div>
 
-          <div className="inline-flex rounded-xl border border-white/10 bg-[#07090E]/80 p-1 font-mono text-[11px]">
+          <div className="inline-flex border border-white/[0.14] bg-[#0A0B0D] font-mono text-[10px]">
             <button
               type="button"
               onClick={() => setChartMode("pace")}
-              className={`rounded-lg px-3 py-1.5 transition ${
+              className={`px-3 py-1.5 transition ${
                 chartMode === "pace"
-                  ? "bg-[#00F0FF]/15 font-semibold text-[#00F0FF] shadow-[inset_0_0_0_1px_rgba(0,240,255,0.4)]"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-[#E10600] font-bold text-white"
+                  : "text-slate-400 hover:text-white"
               }`}
             >
               LAP PACE
@@ -568,10 +568,10 @@ export function StrategySimulatorPanel({
             <button
               type="button"
               onClick={() => setChartMode("delta")}
-              className={`rounded-lg px-3 py-1.5 transition ${
+              className={`px-3 py-1.5 transition ${
                 chartMode === "delta"
-                  ? "bg-[#FFB800]/15 font-semibold text-[#FFB800] shadow-[inset_0_0_0_1px_rgba(255,184,0,0.4)]"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-[#FCD116] font-bold text-[#0A0B0D]"
+                  : "text-slate-400 hover:text-white"
               }`}
             >
               CUMULATIVE DELTA
@@ -620,13 +620,13 @@ export function StrategySimulatorPanel({
                 />
                 <ReferenceLine
                   x={effectivePitLap}
-                  stroke="#FFB800"
+                  stroke="#FCD116"
                   strokeDasharray="4 4"
                   strokeWidth={2}
                   label={{
                     value: `PIT L${effectivePitLap} (${compound})`,
                     position: "top",
-                    fill: "#FFB800",
+                    fill: "#FCD116",
                     fontSize: 10,
                     fontFamily: "monospace",
                   }}
@@ -658,8 +658,8 @@ export function StrategySimulatorPanel({
               >
                 <defs>
                   <linearGradient id="simDeltaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#FFB800" stopOpacity={0.45} />
-                    <stop offset="95%" stopColor="#00F0FF" stopOpacity={0.05} />
+                    <stop offset="5%" stopColor="#E10600" stopOpacity={0.45} />
+                    <stop offset="95%" stopColor="#E10600" stopOpacity={0.04} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
@@ -680,12 +680,12 @@ export function StrategySimulatorPanel({
                 <ReferenceLine y={0} stroke="rgba(255,255,255,0.35)" />
                 <ReferenceLine
                   x={effectivePitLap}
-                  stroke="#00F0FF"
+                  stroke="#F1F5F9"
                   strokeDasharray="4 4"
                   label={{
                     value: `PIT L${effectivePitLap}`,
                     position: "top",
-                    fill: "#00F0FF",
+                    fill: "#F1F5F9",
                     fontSize: 10,
                     fontFamily: "monospace",
                   }}
@@ -695,7 +695,7 @@ export function StrategySimulatorPanel({
                   type="monotone"
                   dataKey="Delta"
                   name="Simulated − Actual"
-                  stroke="#FFB800"
+                  stroke="#E10600"
                   strokeWidth={2.2}
                   fill="url(#simDeltaGrad)"
                 />

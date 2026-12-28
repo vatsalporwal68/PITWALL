@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Barlow_Condensed, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  style: ["normal", "italic"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "PITWALL // F1 Telemetry & AI Strategy Command",
+  title: "PITWALL // Official Telemetry & Strategy Preview",
   description:
-    "Real-time F1 Pit-Wall Command Center with 3D circuit digital twin and AI Race Engineer.",
+    "Editorial motorsport F1 Pit-Wall Command Center with live telemetry streaming, 3D circuit digital twin, and strategy simulation.",
 };
 
 export default function RootLayout({
@@ -26,9 +29,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${barlowCondensed.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full bg-[#07090E] text-[#E6EDF7] font-sans selection:bg-[#00F0FF]/30 selection:text-[#00F0FF]">
+      <body className="min-h-full bg-[#0A0B0D] text-[#F1F5F9] font-mono selection:bg-[#E10600]/35 selection:text-white">
         {children}
       </body>
     </html>

@@ -31,7 +31,7 @@ function renderFormattedText(text: string) {
       return (
         <h4
           key={idx}
-          className="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-[#00F0FF]"
+          className="font-display mt-2 text-sm font-bold italic uppercase tracking-wider text-white"
         >
           {trimmed.replace(/^#{2,3}\s+/, "")}
         </h4>
@@ -40,7 +40,7 @@ function renderFormattedText(text: string) {
 
     const segments = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
     return (
-      <p key={idx} className="text-xs leading-relaxed text-slate-200">
+      <p key={idx} className="font-mono text-[11px] leading-relaxed text-slate-300">
         {segments.map((part, pIdx) => {
           if (part.startsWith("**") && part.endsWith("**")) {
             return (
@@ -53,7 +53,7 @@ function renderFormattedText(text: string) {
             return (
               <code
                 key={pIdx}
-                className="rounded bg-[#00F0FF]/12 px-1 py-0.5 font-mono text-[11px] tabular-nums text-[#00F0FF]"
+                className="bg-white/[0.08] px-1 py-0.5 font-mono text-[10px] tabular-nums text-[#FCD116]"
               >
                 {part.slice(1, -1)}
               </code>
@@ -171,24 +171,24 @@ export function AiCommsPanel({
   }
 
   return (
-    <section className="glass-panel flex h-full flex-col rounded-2xl overflow-hidden">
-      <header className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+    <section className="glass-panel flex h-full flex-col overflow-hidden">
+      <header className="flex items-center justify-between border-b border-white/[0.14] px-4 py-2.5">
         <div className="flex items-center gap-2.5">
-          <Terminal className="h-4 w-4 text-[#00F0FF]" />
+          <Terminal className="h-3.5 w-3.5 text-[#E10600]" />
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00F0FF]">
-              AI Race Engineer Tactical Comms
+            <h2 className="font-display text-sm font-bold italic uppercase tracking-[0.14em] text-white">
+              Race Engineer <span className="text-[#E10600]">{"//"}</span> Comms
             </h2>
-            <p className="font-mono text-[11px] text-slate-400">
-              CH-01 // GROUNDED DB TOOL-CALLING
+            <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              CH-01 • Grounded DB Tool-Calling
             </p>
           </div>
         </div>
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] ${
+          className={`inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-widest ${
             loading
-              ? "border-[#FFB800]/50 bg-[#FFB800]/15 text-[#FFB800]"
-              : "border-emerald-400/35 bg-emerald-400/10 text-emerald-300"
+              ? "border-[#FCD116]/60 bg-[#FCD116]/12 text-[#FCD116]"
+              : "border-[#00D2BE]/50 bg-[#00D2BE]/10 text-[#00D2BE]"
           }`}
         >
           <Radio className={`h-3 w-3 ${loading ? "animate-pulse" : ""}`} />
@@ -197,45 +197,45 @@ export function AiCommsPanel({
       </header>
 
       {/* Quick-fire strategy chips */}
-      <div className="flex flex-wrap gap-1.5 border-b border-white/10 bg-[#0A0E17]/80 px-3 py-2.5">
+      <div className="flex flex-wrap gap-1.5 border-b border-white/[0.14] bg-[#0A0B0D] px-3 py-2">
         {quickChips.map((chip) => (
           <button
             key={chip.label}
             type="button"
             disabled={loading}
             onClick={() => void transmitQuery(chip.prompt)}
-            className="inline-flex items-center gap-1 rounded-full border border-[#00F0FF]/30 bg-[#00F0FF]/10 px-2.5 py-1 font-mono text-[11px] text-[#00F0FF] transition hover:border-[#00F0FF] hover:bg-[#00F0FF]/20 disabled:opacity-50"
+            className="inline-flex items-center gap-1 border border-white/[0.16] bg-[#111316] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-200 transition hover:border-[#E10600] hover:text-white disabled:opacity-50"
           >
-            <Sparkles className="h-2.5 w-2.5 text-[#FFB800]" />
+            <Sparkles className="h-2.5 w-2.5 text-[#E10600]" />
             {chip.label}
           </button>
         ))}
       </div>
 
       {/* Radio transcript log */}
-      <div className="flex-1 space-y-3 overflow-y-auto p-3.5">
+      <div className="flex-1 space-y-2.5 overflow-y-auto p-3">
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`rounded-xl border p-3 ${
+            className={`border p-3 ${
               msg.role === "user"
-                ? "ml-6 border-[#FFB800]/30 bg-[#FFB800]/10"
+                ? "ml-6 border-white/[0.14] border-r-2 border-r-[#FCD116] bg-[#0A0B0D]"
                 : msg.isError
-                  ? "border-rose-500/40 bg-rose-950/30"
-                  : "border-white/10 bg-[#0B101B]/90"
+                  ? "border-[#E10600]/60 bg-[#E10600]/10"
+                  : "border-white/[0.12] border-l-2 border-l-[#E10600] bg-[#0A0B0D]"
             }`}
           >
-            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider">
+            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-widest">
               <span
                 className={
-                  msg.role === "user" ? "text-[#FFB800]" : "text-[#00F0FF]"
+                  msg.role === "user" ? "text-[#FCD116]" : "text-[#E10600]"
                 }
               >
                 {msg.role === "user" ? "PITWALL // QUERY" : "RACE ENGINEER // RX"}
               </span>
 
               {msg.model && (
-                <span className="inline-flex items-center gap-1 text-slate-400">
+                <span className="inline-flex items-center gap-1 text-slate-500">
                   <Cpu className="h-2.5 w-2.5" />
                   {msg.model}
                 </span>
@@ -245,11 +245,11 @@ export function AiCommsPanel({
             <div className="space-y-1">{renderFormattedText(msg.text)}</div>
 
             {msg.toolsUsed && msg.toolsUsed.length > 0 && (
-              <div className="mt-2.5 flex flex-wrap gap-1 border-t border-white/[0.07] pt-2">
+              <div className="mt-2 flex flex-wrap gap-1 border-t border-white/[0.08] pt-2">
                 {Array.from(new Set(msg.toolsUsed)).map((tool) => (
                   <span
                     key={tool}
-                    className="rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[9px] text-slate-400"
+                    className="border border-white/[0.1] bg-[#111316] px-1.5 py-0.5 font-mono text-[9px] text-slate-400"
                   >
                     fn:{tool}
                   </span>
@@ -260,7 +260,7 @@ export function AiCommsPanel({
         ))}
 
         {loading && (
-          <div className="rounded-xl border border-[#00F0FF]/30 bg-[#00F0FF]/5 p-3 font-mono text-xs text-[#00F0FF]">
+          <div className="border border-[#FCD116]/40 bg-[#FCD116]/5 p-3 font-mono text-[10px] uppercase tracking-widest text-[#FCD116]">
             <span className="animate-pulse">
               [QUERYING MYSQL TELEMETRY &amp; COMPUTING DELTAS...]
             </span>
@@ -271,19 +271,19 @@ export function AiCommsPanel({
       {/* Radio input bar */}
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 border-t border-white/10 bg-[#080B12]/95 p-3"
+        className="flex items-center gap-2 border-t border-white/[0.14] bg-[#0A0B0D] p-2.5"
       >
         <input
           type="text"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="Ask about pit windows, tyre deg, or undercut deltas..."
-          className="flex-1 rounded-xl border border-white/15 bg-[#0D1320] px-3 py-2 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF]/60 focus:outline-none"
+          className="flex-1 border border-white/[0.16] bg-[#111316] px-3 py-2 font-mono text-[11px] text-[#F1F5F9] placeholder:text-slate-500 focus:border-[#E10600] focus:outline-none"
         />
         <button
           type="submit"
           disabled={loading || !question.trim()}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#00F0FF] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[#07090E] transition hover:bg-[#33F3FF] disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 bg-[#E10600] px-3.5 py-2 font-display text-xs font-bold italic uppercase tracking-widest text-white transition hover:bg-[#ff1e19] disabled:opacity-40"
         >
           <Send className="h-3.5 w-3.5" />
           TX

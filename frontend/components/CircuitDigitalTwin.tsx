@@ -60,9 +60,9 @@ function BahrainTrackScene({
     const tube = new THREE.TubeGeometry(spline, 240, 0.09, 12, true);
 
     const sectors = [
-      { label: "S1", point: spline.getPointAt(0.02), color: "#00F0FF" },
-      { label: "S2", point: spline.getPointAt(0.35), color: "#FFB800" },
-      { label: "S3", point: spline.getPointAt(0.71), color: "#00F0FF" },
+      { label: "S1", point: spline.getPointAt(0.02), color: "#E10600" },
+      { label: "S2", point: spline.getPointAt(0.35), color: "#FCD116" },
+      { label: "S3", point: spline.getPointAt(0.71), color: "#F1F5F9" },
     ];
 
     return {
@@ -75,28 +75,28 @@ function BahrainTrackScene({
 
   return (
     <>
-      <color attach="background" args={["#07090E"]} />
-      <fog attach="fog" args={["#07090E", 14, 28]} />
+      <color attach="background" args={["#0A0B0D"]} />
+      <fog attach="fog" args={["#0A0B0D", 14, 28]} />
       <ambientLight intensity={0.45} />
-      <pointLight position={[0, 8, 0]} intensity={2.2} color="#00F0FF" />
-      <pointLight position={[-6, 4, -5]} intensity={1.4} color="#FFB800" />
+      <pointLight position={[0, 8, 0]} intensity={1.8} color="#F1F5F9" />
+      <pointLight position={[-6, 4, -5]} intensity={1.3} color="#E10600" />
 
-      {/* Tactical Obsidian Floor Grid */}
-      <gridHelper args={[24, 24, "#143044", "#0C1524"]} position={[0, -0.04, 0]} />
+      {/* Matte Carbon Floor Grid */}
+      <gridHelper args={[24, 24, "#2A2E35", "#15181C"]} position={[0, -0.04, 0]} />
 
       {/* Dark Asphalt Core */}
       <mesh geometry={tubeGeometry}>
         <meshStandardMaterial
-          color="#111827"
-          roughness={0.45}
-          metalness={0.65}
+          color="#1E2228"
+          roughness={0.55}
+          metalness={0.45}
         />
       </mesh>
 
-      {/* Neon Cyan Telemetry Spline */}
+      {/* Official F1 White / Red Telemetry Track Line */}
       <Line
         points={linePoints}
-        color="#00F0FF"
+        color="#F1F5F9"
         lineWidth={2.5}
         position={[0, 0.1, 0]}
       />
@@ -166,11 +166,11 @@ function CarMarker({
   }, [entry.best_lap_time]);
 
   const markerColor = isSelected
-    ? "#00F0FF"
+    ? "#E10600"
     : index === 0
-      ? "#00F0FF"
+      ? "#E10600"
       : index < 3
-        ? "#FFB800"
+        ? "#FCD116"
         : getTeamAccent(entry.team);
 
   useFrame((_, delta) => {
@@ -200,17 +200,17 @@ function CarMarker({
       {isSelected && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, 0]}>
           <ringGeometry args={[0.25, 0.34, 24]} />
-          <meshBasicMaterial color="#00F0FF" side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#E10600" side={THREE.DoubleSide} />
         </mesh>
       )}
       <Billboard position={[0, 0.48, 0]} visible={showLabel}>
         <Text
           fontSize={0.22}
-          color={isSelected ? "#00F0FF" : "#FFB800"}
+          color={isSelected ? "#E10600" : "#FCD116"}
           anchorX="center"
           anchorY="middle"
           outlineWidth={0.03}
-          outlineColor="#07090E"
+          outlineColor="#0A0B0D"
         >
           {labelText}
         </Text>
@@ -241,16 +241,16 @@ export function CircuitDigitalTwin({
   };
 
   return (
-    <section className="glass-panel relative flex h-full min-h-[420px] flex-col rounded-2xl overflow-hidden">
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
+    <section className="glass-panel relative flex h-full min-h-[400px] flex-col overflow-hidden">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.14] px-4 py-2.5">
         <div className="flex items-center gap-2.5">
-          <Radio className="h-4 w-4 text-[#FFB800]" />
+          <Radio className="h-3.5 w-3.5 text-[#E10600]" />
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FFB800]">
-              3D Circuit Digital Twin
+            <h2 className="font-display text-sm font-bold italic uppercase tracking-[0.14em] text-white">
+              Track Map <span className="text-[#E10600]">{"//"}</span> 3D Digital Twin
             </h2>
-            <p className="font-mono text-[11px] text-slate-400">
-              {circuitName} // {circuitCountry.toUpperCase()}
+            <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              {circuitName} • {circuitCountry.toUpperCase()}
               {isLive && liveLap !== null
                 ? ` • L${liveLap}${totalLaps ? `/${totalLaps}` : ""}`
                 : ""}
@@ -258,20 +258,20 @@ export function CircuitDigitalTwin({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 font-mono text-[11px]">
+        <div className="flex items-center gap-1.5 font-mono text-[10px]">
           {isLive && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+            <span className="inline-flex items-center gap-1.5 border border-[#00D2BE]/60 bg-[#00D2BE]/12 px-2 py-1 font-semibold uppercase tracking-wider text-[#00D2BE]">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00D2BE]" />
               LIVE
             </span>
           )}
           <button
             type="button"
             onClick={() => setIsPlaying((prev) => !prev)}
-            className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-slate-200 transition hover:border-[#00F0FF]/50 hover:text-[#00F0FF]"
+            className="inline-flex items-center gap-1 border border-white/[0.14] bg-[#0A0B0D] px-2.5 py-1 text-slate-200 transition hover:border-[#E10600] hover:text-white"
           >
             {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-            {isPlaying ? "PAUSE" : "LIVE"}
+            {isPlaying ? "PAUSE" : "PLAY"}
           </button>
 
           <button
@@ -279,16 +279,16 @@ export function CircuitDigitalTwin({
             onClick={() =>
               setSpeedMultiplier((prev) => (prev === 1 ? 2 : prev === 2 ? 4 : 1))
             }
-            className="rounded-lg border border-[#FFB800]/30 bg-[#FFB800]/10 px-2.5 py-1 tabular-nums text-[#FFB800] transition hover:bg-[#FFB800]/20"
+            className="border border-[#FCD116]/50 bg-[#FCD116]/10 px-2 py-1 tabular-nums text-[#FCD116] transition hover:bg-[#FCD116]/20"
           >
-            {speedMultiplier}x
+            {speedMultiplier}X
           </button>
 
           <button
             type="button"
             onClick={handleResetCamera}
             title="Reset Camera"
-            className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-slate-300 transition hover:border-[#00F0FF]/50 hover:text-[#00F0FF]"
+            className="inline-flex items-center gap-1 border border-white/[0.14] bg-[#0A0B0D] px-2 py-1 text-slate-300 transition hover:border-white/40 hover:text-white"
           >
             <RotateCcw className="h-3 w-3" />
             CAM
@@ -296,7 +296,7 @@ export function CircuitDigitalTwin({
         </div>
       </header>
 
-      <div className="relative flex-1 bg-[#07090E]">
+      <div className="relative flex-1 bg-[#0A0B0D]">
         <Canvas camera={{ position: [0, 8.2, 8.8], fov: 44 }}>
           <BahrainTrackScene
             entries={entries}
@@ -318,38 +318,38 @@ export function CircuitDigitalTwin({
         {/* Floating Bottom-Left Focused Car HUD */}
         {selectedEntry && (
           <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2">
-            <div className="rounded-xl border border-[#00F0FF]/35 bg-[#07090E]/85 px-3.5 py-2.5 backdrop-blur-md">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#00F0FF]">
+            <div className="border border-white/[0.14] border-l-2 border-l-[#E10600] bg-[#111316]/95 px-3 py-2">
+              <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-widest text-[#E10600]">
                 <span>TELEMETRY LOCK</span>
                 <span>•</span>
                 <span>#{selectedEntry.driver_number}</span>
               </div>
-              <div className="mt-0.5 text-sm font-semibold text-white">
+              <div className="mt-0.5 font-display text-base font-bold italic uppercase tracking-wider text-white">
                 {selectedEntry.driver_name}{" "}
-                <span className="text-xs font-normal text-slate-400">
-                  ({selectedEntry.team})
+                <span className="font-mono text-[10px] font-normal not-italic text-slate-400">
+                  {selectedEntry.team}
                 </span>
               </div>
-              <div className="mt-1.5 flex flex-wrap gap-3 font-mono text-[11px] tabular-nums">
-                <span className="text-slate-300">
+              <div className="mt-1 flex flex-wrap gap-3 font-mono text-[10px] tabular-nums">
+                <span className="text-slate-400">
                   BEST:{" "}
-                  <strong className="text-[#00F0FF]">
+                  <strong className="text-[#FCD116]">
                     {formatLapTime(selectedEntry.best_lap_time)}
                   </strong>
                 </span>
-                <span className="text-slate-300">
+                <span className="text-slate-400">
                   STINT:{" "}
-                  <strong className="text-[#FFB800]">
+                  <strong className="text-white">
                     {selectedEntry.current_compound.toUpperCase()} ({selectedEntry.stint_age}L)
                   </strong>
                 </span>
-                <span className="text-slate-300">
-                  LAPS: <strong>{selectedEntry.laps_completed}</strong>
+                <span className="text-slate-400">
+                  LAPS: <strong className="text-white">{selectedEntry.laps_completed}</strong>
                 </span>
               </div>
             </div>
 
-            <div className="rounded-lg border border-white/10 bg-[#07090E]/80 px-2.5 py-1.5 font-mono text-[10px] text-slate-400 backdrop-blur-md">
+            <div className="border border-white/[0.14] bg-[#111316]/90 px-2.5 py-1 font-mono text-[9px] uppercase tracking-widest text-slate-400">
               DRAG TO ORBIT • SCROLL TO ZOOM
             </div>
           </div>
